@@ -1,14 +1,14 @@
 "use client";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { pdfText, readTender } from "@/lib/read";
-import { Login2, Vault2 } from "@/lib/extra";
+import { Login2, Vault2, Profile } from "@/lib/extra";
 import { company as seedCo, MockPpraSource, Tender, Company, match, fmt, daysLeft, docStatus, extract, SAMPLE, Doc } from "@/lib/data";
 
 const BASE = process.env.NEXT_PUBLIC_BASE || "";
 type Stage = "Found" | "Preparing" | "Submitted" | "Won" | "Lost";
 const STAGES: Stage[] = ["Found", "Preparing", "Submitted", "Won", "Lost"];
 type Bid = { id: string; stage: Stage; amount?: number };
-type View = "dash" | "feed" | "pipe" | "vault" | "agent";
+type View = "dash" | "feed" | "pipe" | "vault" | "agent" | "profile";
 type Job = { id: string; tender: string; ref: string; docs: string[]; status: string; at: number };
 type Ex = ReturnType<typeof extract> & { by?: string };
 
@@ -64,7 +64,7 @@ export default function App() {
 
   const titles: Record<View, [string, string]> = {
     dash: ["Today", "6 December 2026"], feed: ["Tender radar", `${tenders.length} open tenders from ${MockPpraSource.name}`],
-    pipe: ["Bid pipeline", "Drag cards between stages"], vault: ["Document vault", `${co.docs.length} documents`], agent: ["EPADS assistant", "Fills uploads in your own Chrome. Never submits."],
+    pipe: ["Bid pipeline", "Drag cards between stages"], vault: ["Document vault", `${co.docs.length} documents`], agent: ["EPADS assistant", "Fills uploads in your own Chrome. Never submits."], profile: ["Company profile", "Edit your company details"],
   };
 
   return (
@@ -74,7 +74,7 @@ export default function App() {
           <div className="lights"><i /><i /><i /></div>
           <div className="brand"><div className="mark">T</div>TenderScout</div>
           <div className="grp">Workspace</div>
-          {([["dash", "Today", "1"], ["feed", "Tender radar", "2"], ["pipe", "Bid pipeline", "3"], ["vault", "Document vault", "4"], ["agent", "EPADS assistant", "5"]] as [View, string, string][]).map(([v, l, k]) =>
+          {([["dash", "Today", "1"], ["feed", "Tender radar", "2"], ["pipe", "Bid pipeline", "3"], ["vault", "Document vault", "4"], ["agent", "EPADS assistant", "5"], ["profile", "Company profile", "6"]] as [View, string, string][]).map(([v, l, k]) =>
             <button key={v} className={"nav" + (view === v ? " on" : "")} onClick={() => { setView(v); setSel(null); }}>
               {l}<kbd>{k}</kbd>
             </button>)}
@@ -94,6 +94,7 @@ export default function App() {
             {view === "pipe" && <Pipe bids={bids} tenders={tenders} move={moveBid} />}
             {view === "vault" && <Vault2 co={co} setCo={setCo} say={say} />}
             {view === "agent" && <Agent jobs={jobs} />}
+            {view === "profile" && <Profile co={co} setCo={setCo} say={say} />}
           </div>
         </main>
       </div>
