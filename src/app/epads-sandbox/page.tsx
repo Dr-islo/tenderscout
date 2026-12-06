@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-type Job = { id: string; tender: string; ref: string; docs: string[] };
+type Job = { id: string; tender: string; ref: string; docs: string[]; co?: string };
 const SLOTS = ["NTN Certificate", "GST / STRN", "PEC Licence (C-4)", "Income Tax Return 2025", "Bank Statement (6 mo)", "Experience Letters", "DRAP Licence", "OEM Authorization"];
 
 export default function Sandbox() {
@@ -19,6 +19,7 @@ export default function Sandbox() {
       [1400, () => setLog(l => [...l, `searched tender ${j.ref}: found`])],
     ];
     j.docs.forEach((d, i) => steps.push([1900 + i * 450, () => { setFilled(f => [...f, d]); setLog(l => [...l, `attached ${d}`]); }]));
+    if (!j.docs.length) steps.push([1900, () => setLog(l => [...l, "no files in your vault for this tender"])]);
     steps.push([2100 + j.docs.length * 450, () => { setLog(l => [...l, "stopped before Submit. Your turn."]); setDone(true); }]);
     const ids = steps.map(([t, f]) => setTimeout(f, t));
     return () => ids.forEach(clearTimeout);
@@ -27,7 +28,7 @@ export default function Sandbox() {
   return <div style={{ minHeight: "100vh", background: "#eef1f4", color: "#1b2733", fontFamily: "Arial, Helvetica, sans-serif", fontSize: 13 }}>
     <div style={{ background: "#0b4a2e", color: "#fff", padding: "10px 24px", display: "flex", alignItems: "center", gap: 14 }}>
       <b style={{ fontSize: 16 }}>e-PADS Sandbox</b><span style={{ opacity: .8 }}>Practice environment for TenderScout demos. Not the government site.</span>
-      <span style={{ marginLeft: "auto", background: "rgba(255,255,255,.15)", padding: "3px 10px", borderRadius: 3 }}>Signed in: Al-Noor Builders</span>
+      <span style={{ marginLeft: "auto", background: "rgba(255,255,255,.15)", padding: "3px 10px", borderRadius: 3 }}>Signed in: {job?.co || "Your company"}</span>
     </div>
     <div style={{ maxWidth: 980, margin: "20px auto", display: "grid", gridTemplateColumns: "1fr 300px", gap: 16, padding: "0 16px" }}>
       <div style={{ background: "#fff", border: "1px solid #cfd6dd", borderRadius: 4 }}>
