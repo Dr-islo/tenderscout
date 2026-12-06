@@ -155,3 +155,11 @@ html,body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 /* account card pinned bottom-left */
 .who{position:fixed;left:14px;bottom:14px;width:220px;margin:0;z-index:15;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.08)}
 @media (max-width:960px){.who{display:grid;width:200px;padding:10px}.body{padding-bottom:150px}}
+
+/* loading: branded splash on start + spinner on busy buttons */
+body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--bg);animation:splash-out .35s ease-out .65s forwards}
+body::after{content:"";position:fixed;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;z-index:101;pointer-events:none;border-radius:16px;background:radial-gradient(circle at 50% 50%,#34d399 0 3px,transparent 4px),repeating-radial-gradient(circle at 50% 50%,transparent 0 7px,rgba(255,255,255,.25) 7px 8px),conic-gradient(from 0deg,rgba(52,211,153,.95),rgba(52,211,153,0) 30%),#0a3d30;box-shadow:0 12px 32px rgba(10,61,48,.35);animation:splash-spin .9s linear infinite,splash-out .35s ease-out .65s forwards}
+@keyframes splash-out{to{opacity:0;visibility:hidden}}
+@keyframes splash-spin{to{transform:rotate(360deg)}}
+.btn:disabled.pri::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:splash-spin .7s linear infinite}
+@media (prefers-reduced-motion:reduce){body::after{animation:splash-out .2s .3s forwards}}
