@@ -106,3 +106,4 @@ input.f,select.f{border:1px solid var(--line2);border-radius:10px;padding:10px 1
 .bar-meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .bar-meter b{display:block;height:100%;background:var(--accent);border-radius:4px}
 @media (max-width:960px){.win{grid-template-columns:1fr}.side{display:none}.bar{padding:0 16px}.body{padding:16px}.search{width:auto}.kpis{grid-template-columns:1fr 1fr}.cols,.split{grid-template-columns:1fr}.board{grid-template-columns:1fr}.dl{grid-template-columns:1fr 1fr}.dl dt,.dl dd{grid-row:auto}}
+@media (max-width:960px){.side{display:flex;position:sticky;top:0;z-index:6;height:auto;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 12px 0 2px}.grp,.who,.nav kbd{display:none}.nav{width:auto;white-space:nowrap}.bar{position:static}}
