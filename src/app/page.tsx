@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { pdfText, readTender } from "@/lib/read";
-import { Login2, Vault2, Profile } from "@/lib/extra";
+import { Login2, Vault2, Profile, listFiles, clearFiles } from "@/lib/extra";
 import { company as seedCo, MockPpraSource, Tender, Company, match, fmt, daysLeft, docStatus, extract, SAMPLE, Doc } from "@/lib/data";
 
 const BASE = process.env.NEXT_PUBLIC_BASE || "";
@@ -51,16 +51,19 @@ export default function App() {
   const addBid = (id: string) => { if (!bids.find(b => b.id === id)) { setBids([...bids, { id, stage: "Found" }]); say("Added to pipeline"); } };
   const moveBid = (id: string, stage: Stage) => setBids(bids.map(b => b.id === id ? { ...b, stage } : b));
 
-  const queueUpload = (t: Tender) => {
-    const job: Job = { id: "job-" + Date.now().toString(36), tender: t.title, ref: t.ref, docs: t.required.filter(r => docStatus(co, r) === "have"), status: "queued", at: Date.now() };
+  const queueUpload = async (t: Tender) => {
+    const w = window.open("about:blank", "_blank");
+    const files = new Set(await listFiles());
+    const job: Job & { co?: string } = { id: "job-" + Date.now().toString(36), tender: t.title, ref: t.ref, co: co.name, docs: t.required.filter(r => docStatus(co, r) === "have" && files.has(r)), status: "queued", at: Date.now() };
     setJobs([job, ...jobs]);
     if (!bids.find(b => b.id === t.id)) setBids([...bids, { id: t.id, stage: "Preparing" }]);
     else moveBid(t.id, "Preparing");
-    window.open(`${BASE}/epads-sandbox/?job=${encodeURIComponent(JSON.stringify(job))}`, "_blank");
-    say("Upload job sent to the EPADS agent");
+    const url = `${BASE}/epads-sandbox/?job=${encodeURIComponent(JSON.stringify(job))}`;
+    if (w) w.location.href = url; else window.open(url, "_blank");
+    say(job.docs.length ? `Upload job sent: ${job.docs.length} files from your vault` : "No files in your vault yet. Attach PDFs in Document vault first");
   };
 
-  if (!user) return <Login2 onIn={(e) => { const acc = (JSON.parse(localStorage.getItem("ts.accounts") || "[]") as { email: string; company: string }[]).find(x => x.email === e); setCo(acc && e !== "owner@alnoorbuilders.pk" ? { ...seedCo, name: acc.company, docs: [] } : seedCo); setBids(acc && e !== "owner@alnoorbuilders.pk" ? [] : bids); setJobs(acc && e !== "owner@alnoorbuilders.pk" ? [] : jobs); setUser(e); }} />;
+  if (!user) return <Login2 onIn={(e) => { const acc = (JSON.parse(localStorage.getItem("ts.accounts") || "[]") as { email: string; company: string }[]).find(x => x.email === e); const demo = e === "owner@alnoorbuilders.pk"; if (localStorage.getItem("ts.owner") !== e) { localStorage.setItem("ts.owner", e); clearFiles(); setCo(demo ? seedCo : { ...seedCo, name: acc?.company || "My Company", docs: [] }); setBids(demo ? bids : []); setJobs([]); } setUser(e); }} />;
 
   const titles: Record<View, [string, string]> = {
     dash: ["Dashboard", "6 December 2026"], feed: ["Tender radar", `${tenders.length} open tenders from ${MockPpraSource.name}`],
