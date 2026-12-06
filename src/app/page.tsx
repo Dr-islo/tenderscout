@@ -91,7 +91,7 @@ export default function App() {
           <div className="body fade" key={view}>
             {view === "dash" && <Dash scored={scored} bids={bids} tenders={tenders} co={co} open={(id) => { setSel(id); setView("feed"); }} />}
             {view === "feed" && <Feed scored={scored} q={q} sel={sel} setSel={setSel} co={co} bids={bids} addBid={addBid} upload={queueUpload} say={say} />}
-            {view === "pipe" && <Pipe bids={bids} tenders={tenders} move={moveBid} />}
+            {view === "pipe" && <Pipe bids={bids} tenders={tenders} move={moveBid} remove={(id) => { setBids(bids.filter(b => b.id !== id)); say("Removed from pipeline"); }} />}
             {view === "vault" && <Vault2 co={co} setCo={setCo} say={say} />}
             {view === "agent" && <Agent jobs={jobs} />}
             {view === "profile" && <Profile co={co} setCo={setCo} say={say} />}
@@ -234,13 +234,14 @@ function Detail({ s, co, inPipe, addBid, upload, say }: { s: Scored; co: Company
   </div>;
 }
 
-function Pipe({ bids, tenders, move }: { bids: Bid[]; tenders: Tender[]; move: (id: string, s: Stage) => void }) {
+function Pipe({ bids, tenders, move, remove }: { bids: Bid[]; tenders: Tender[]; move: (id: string, s: Stage) => void; remove: (id: string) => void }) {
   const [over, setOver] = useState<Stage | null>(null);
   return <div className="board">{STAGES.map(st => {
     const items = bids.filter(b => b.stage === st);
     return <div key={st} className={"lane" + (over === st ? " over" : "")} onDragOver={e => { e.preventDefault(); setOver(st); }} onDragLeave={() => setOver(null)} onDrop={e => { move(e.dataTransfer.getData("id"), st); setOver(null); }}>
       <h3>{st}<span>{items.length}</span></h3>
-      {items.map(b => { const t = tenders.find(x => x.id === b.id); if (!t) return null; return <div key={b.id} className="bc" draggable onDragStart={e => e.dataTransfer.setData("id", b.id)}>
+      {items.map(b => { const t = tenders.find(x => x.id === b.id); if (!t) return null; return <div key={b.id} className="bc" draggable title="Drag to move. Double-click to remove." onDoubleClick={() => remove(b.id)} onDragStart={e => e.dataTransfer.setData("id", b.id)}>
+        <button aria-label="Remove from pipeline" title="Remove" onClick={() => remove(b.id)} style={{ float: "right", border: 0, background: "var(--hover)", color: "var(--ink3)", borderRadius: 6, width: 24, height: 24, marginLeft: 8, fontSize: 15, lineHeight: "20px" }}>×</button>
         <div className="t" style={{ whiteSpace: "normal" }}>{t.title}</div><div className="m">{t.agency}</div>
         <div style={{ display: "flex", justifyContent: "space-between", marginTop: 8 }}><span className="m">PKR {fmt(t.value)}</span>{st !== "Won" && st !== "Lost" && <Due d={t.closes} />}</div>
       </div>; })}
