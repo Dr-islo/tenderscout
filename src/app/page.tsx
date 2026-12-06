@@ -96,7 +96,7 @@ export default function App() {
             {view === "feed" && <Feed scored={scored} q={q} sel={sel} setSel={setSel} co={co} bids={bids} addBid={addBid} upload={queueUpload} say={say} />}
             {view === "pipe" && <Pipe bids={bids} tenders={tenders} move={moveBid} remove={(id) => { setBids(bids.filter(b => b.id !== id)); say("Removed from pipeline"); }} />}
             {view === "vault" && <Vault2 co={co} setCo={setCo} say={say} />}
-            {view === "agent" && <Agent jobs={jobs} />}
+            {view === "agent" && <Agent jobs={jobs} remove={(id) => { setJobs(jobs.filter(j => j.id !== id)); say("Upload job cancelled"); }} />}
             {view === "profile" && <Profile co={co} setCo={setCo} say={say} />}
           </div>
         </main>
@@ -271,12 +271,13 @@ function Vault({ co, setCo, say }: { co: Company; setCo: (c: Company) => void; s
   </div>;
 }
 
-function Agent({ jobs }: { jobs: Job[] }) {
+function Agent({ jobs, remove }: { jobs: Job[]; remove: (id: string) => void }) {
   return <div className="cols">
     <div className="card"><div className="pad" style={{ paddingBottom: 4 }}><h2 className="sec">Upload jobs</h2></div>
       {jobs.length ? jobs.map(j => <div key={j.id} className="row"><div className="grow"><div className="t">{j.tender}</div><div className="m mono">{j.ref} · {j.docs.length} files</div></div>
         <span className="pill p-ok">Ready for your review</span>
-        <a className="btn" href={`${BASE}/epads-sandbox/?job=${encodeURIComponent(JSON.stringify(j))}`} target="_blank" rel="noreferrer">Open</a></div>) : <div className="empty">No jobs yet. Open a tender and press Upload to EPADS.</div>}
+        <a className="btn" href={`${BASE}/epads-sandbox/?job=${encodeURIComponent(JSON.stringify(j))}`} target="_blank" rel="noreferrer">Open</a>
+        <button className="btn" onClick={() => remove(j.id)} aria-label="Cancel upload job">Cancel</button></div>) : <div className="empty">No jobs yet. Open a tender and press Upload to EPADS.</div>}
     </div>
     <div className="card pad"><h2 className="sec">How the assistant works</h2>
       <ol style={{ paddingLeft: 18, margin: 0, lineHeight: 1.8 }}>
