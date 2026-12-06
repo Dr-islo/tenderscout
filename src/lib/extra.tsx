@@ -88,3 +88,20 @@ export function Vault2({ co, setCo, say }: { co: Company; setCo: (c: Company) =>
     </div>
   </div>;
 }
+export function Profile({ co, setCo, say }: { co: Company; setCo: (c: Company) => void; say: (m: string) => void }) {
+  const [f, setF] = useState({ name: co.name, city: co.city, sectors: co.sectors.join(", "), turnover: String(co.turnover), years: String(co.years) });
+  const all = ["Civil Works", "IT Equipment", "Furniture", "Medical Supplies"];
+  const save = () => { setCo({ ...co, name: f.name.trim() || co.name, city: f.city.trim() || co.city, sectors: f.sectors.split(",").map(s => s.trim()).filter(Boolean), turnover: Number(f.turnover) || 0, years: Number(f.years) || 0 }); say("Profile saved. Match scores updated."); };
+  return <div className="cols">
+    <div className="card pad"><h2 className="sec">Company profile</h2>
+      <label className="m">Company name</label><input className="f" value={f.name} onChange={e => setF({ ...f, name: e.target.value })} />
+      <label className="m" style={{ display: "block", marginTop: 10 }}>City</label><input className="f" value={f.city} onChange={e => setF({ ...f, city: e.target.value })} />
+      <label className="m" style={{ display: "block", marginTop: 10 }}>Sectors (comma separated)</label><input className="f" value={f.sectors} onChange={e => setF({ ...f, sectors: e.target.value })} />
+      <div className="chips" style={{ marginTop: 8 }}>{all.map(s => <button key={s} className={"chip" + (f.sectors.includes(s) ? " on" : "")} onClick={() => setF({ ...f, sectors: f.sectors.includes(s) ? f.sectors.split(",").map(x => x.trim()).filter(x => x && x !== s).join(", ") : [f.sectors, s].filter(Boolean).join(", ") })}>{s}</button>)}</div>
+      <label className="m" style={{ display: "block", marginTop: 10 }}>Annual turnover (PKR)</label><input className="f" type="number" value={f.turnover} onChange={e => setF({ ...f, turnover: e.target.value })} />
+      <label className="m" style={{ display: "block", marginTop: 10 }}>Years in business</label><input className="f" type="number" value={f.years} onChange={e => setF({ ...f, years: e.target.value })} />
+      <button className="btn pri" style={{ marginTop: 14 }} onClick={save}>Save profile</button>
+    </div>
+    <div className="card pad"><h2 className="sec">How this is used</h2><p className="m">Sector, city, turnover and years in business drive every match score and eligibility check. Save and open the Tender radar to see scores change.</p></div>
+  </div>;
+}
