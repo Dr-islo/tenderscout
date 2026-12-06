@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState, useCallback } from "react";
 import { pdfText, readTender } from "@/lib/read";
+import { Login2, Vault2 } from "@/lib/extra";
 import { company as seedCo, MockPpraSource, Tender, Company, match, fmt, daysLeft, docStatus, extract, SAMPLE, Doc } from "@/lib/data";
 
 const BASE = process.env.NEXT_PUBLIC_BASE || "";
@@ -59,7 +60,7 @@ export default function App() {
     say("Upload job sent to the EPADS agent");
   };
 
-  if (!user) return <Login onIn={(e) => setUser(e)} />;
+  if (!user) return <Login2 onIn={(e) => setUser(e)} />;
 
   const titles: Record<View, [string, string]> = {
     dash: ["Today", "6 December 2026"], feed: ["Tender radar", `${tenders.length} open tenders from ${MockPpraSource.name}`],
@@ -91,7 +92,7 @@ export default function App() {
             {view === "dash" && <Dash scored={scored} bids={bids} tenders={tenders} co={co} open={(id) => { setSel(id); setView("feed"); }} />}
             {view === "feed" && <Feed scored={scored} q={q} sel={sel} setSel={setSel} co={co} bids={bids} addBid={addBid} upload={queueUpload} say={say} />}
             {view === "pipe" && <Pipe bids={bids} tenders={tenders} move={moveBid} />}
-            {view === "vault" && <Vault co={co} setCo={setCo} say={say} />}
+            {view === "vault" && <Vault2 co={co} setCo={setCo} say={say} />}
             {view === "agent" && <Agent jobs={jobs} />}
           </div>
         </main>
