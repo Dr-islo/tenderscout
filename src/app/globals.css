@@ -152,3 +152,6 @@ html,body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 [data-theme=dark] .auth .btn.pri{color:#04140e}
 @media (max-width:960px){.who{display:none}}
 .body{padding-bottom:88px}
+/* account card pinned bottom-left */
+.who{position:fixed;left:14px;bottom:14px;width:220px;margin:0;z-index:15;background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+@media (max-width:960px){.who{display:grid;width:200px;padding:10px}.body{padding-bottom:150px}}
