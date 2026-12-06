@@ -60,7 +60,7 @@ export default function App() {
     say("Upload job sent to the EPADS agent");
   };
 
-  if (!user) return <Login2 onIn={(e) => setUser(e)} />;
+  if (!user) return <Login2 onIn={(e) => { const acc = (JSON.parse(localStorage.getItem("ts.accounts") || "[]") as { email: string; company: string }[]).find(x => x.email === e); setCo(acc && e !== "owner@alnoorbuilders.pk" ? { ...seedCo, name: acc.company, docs: [] } : seedCo); setBids(acc && e !== "owner@alnoorbuilders.pk" ? [] : bids); setUser(e); }} />;
 
   const titles: Record<View, [string, string]> = {
     dash: ["Today", "6 December 2026"], feed: ["Tender radar", `${tenders.length} open tenders from ${MockPpraSource.name}`],
