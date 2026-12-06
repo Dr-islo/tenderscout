@@ -150,3 +150,5 @@ html,body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 [data-theme=dark] .desk:has(.auth){background:radial-gradient(1200px 600px at 50% -10%,rgba(52,211,153,.16) 0%,rgba(12,15,20,0) 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
 [data-theme=dark] .auth{background:var(--card)}
 [data-theme=dark] .auth .btn.pri{color:#04140e}
+@media (max-width:960px){.who{display:none}}
+.body{padding-bottom:88px}
