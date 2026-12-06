@@ -157,10 +157,10 @@ html,body{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
 @media (max-width:960px){.who{display:grid;width:200px;padding:10px}.body{padding-bottom:150px}}
 
 /* loading: zoom-out splash on start + spinner on busy buttons */
-body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--bg);animation:splash-bg .4s ease-out .5s forwards}
-body::after{content:"";position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:101;pointer-events:none;border-radius:18px;background:radial-gradient(circle at 50% 50%,#34d399 0 3px,transparent 4px),repeating-radial-gradient(circle at 50% 50%,transparent 0 8px,rgba(255,255,255,.25) 8px 9px),#0a3d30;box-shadow:0 12px 32px rgba(10,61,48,.35);will-change:transform,opacity;animation:splash-zoom .8s cubic-bezier(.22,1,.36,1) forwards}
+body::before,.win::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;background:var(--bg);animation:splash-bg .4s ease-out .5s forwards}
+body::after,.win::after{content:"";position:fixed;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;z-index:101;pointer-events:none;border-radius:18px;background:radial-gradient(circle at 50% 50%,#34d399 0 3px,transparent 4px),repeating-radial-gradient(circle at 50% 50%,transparent 0 8px,rgba(255,255,255,.25) 8px 9px),#0a3d30;box-shadow:0 12px 32px rgba(10,61,48,.35);will-change:transform,opacity;animation:splash-zoom .8s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes splash-zoom{0%{transform:scale(.3);opacity:0}30%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(4);opacity:0;visibility:hidden}}
 @keyframes splash-bg{to{opacity:0;visibility:hidden}}
 @keyframes splash-spin{to{transform:rotate(360deg)}}
 .btn:disabled.pri::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:splash-spin .7s linear infinite}
-@media (prefers-reduced-motion:reduce){body::after{animation:splash-bg .2s .2s forwards}}
+@media (prefers-reduced-motion:reduce){body::after,.win::after{animation:splash-bg .2s .2s forwards}}
