@@ -58,15 +58,16 @@ export function Vault2({ co, setCo, say }: { co: Company; setCo: (c: Company) =>
   const [file, setFile] = useState<File | null>(null);
   const [have, setHave] = useState<string[]>([]);
   const [over, setOver] = useState(false);
-  const refresh = () => listFiles().then(setHave).catch(() => {});
+  const refresh = () => listFiles().then(k => setHave([...k])).catch(() => {});
   useEffect(() => { refresh(); }, []);
   const types = ["CNIC (Proprietor)", "NTN Certificate", "GST / STRN", "PEC Licence (C-4)", "SECP Incorporation", "Income Tax Return 2025", "Bank Statement (6 mo)", "Experience Letters", "DRAP Licence", "OEM Authorization"];
   const open = async (k: string) => { const f = await getFile(k); if (f) window.open(URL.createObjectURL(f), "_blank"); };
   const attach = async (k: string, f: File) => { await putFile(k, f); refresh(); say(`${f.name} stored for ${k}`); };
   const save = async () => {
-    if (!d.number.trim()) { say("Add the document number first"); return; }
+    if (!file && !d.number.trim()) { say("Choose a file or enter the document number"); return; }
+    const nd = { ...d, number: d.number.trim() || (file ? file.name : "-") };
     if (file) await putFile(d.type, file);
-    setCo({ ...co, docs: [...co.docs.filter(y => y.type !== d.type), d] }); setFile(null); refresh();
+    setCo({ ...co, docs: [...co.docs.filter(y => y.type !== d.type), nd] }); setFile(null); setD({ ...d, number: "" }); await refresh();
     say(`${d.type} saved${file ? " with file" : ""}. Match scores updated.`);
   };
   return <div className="cols">
