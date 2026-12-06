@@ -51,7 +51,8 @@ function db(): Promise<IDBDatabase> {
 async function putFile(k: string, f: File) { const d = await db(); await new Promise((res, rej) => { const t = d.transaction("files", "readwrite"); t.objectStore("files").put(f, k); t.oncomplete = () => res(null); t.onerror = () => rej(t.error); }); }
 async function getFile(k: string): Promise<File | undefined> { const d = await db(); return new Promise(res => { const r = d.transaction("files").objectStore("files").get(k); r.onsuccess = () => res(r.result); r.onerror = () => res(undefined); }); }
 async function delFile(k: string) { const d = await db(); d.transaction("files", "readwrite").objectStore("files").delete(k); }
-async function listFiles(): Promise<string[]> { const d = await db(); return new Promise(res => { const r = d.transaction("files").objectStore("files").getAllKeys(); r.onsuccess = () => res(r.result as string[]); r.onerror = () => res([]); }); }
+export async function clearFiles() { const d = await db(); d.transaction("files", "readwrite").objectStore("files").clear(); }
+export async function listFiles(): Promise<string[]> { const d = await db(); return new Promise(res => { const r = d.transaction("files").objectStore("files").getAllKeys(); r.onsuccess = () => res(r.result as string[]); r.onerror = () => res([]); }); }
 
 export function Vault2({ co, setCo, say }: { co: Company; setCo: (c: Company) => void; say: (m: string) => void }) {
   const [d, setD] = useState<Doc>({ type: "DRAP Licence", number: "", expires: "2027-12-31" });
