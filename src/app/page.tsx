@@ -60,10 +60,10 @@ export default function App() {
     say("Upload job sent to the EPADS agent");
   };
 
-  if (!user) return <Login2 onIn={(e) => { const acc = (JSON.parse(localStorage.getItem("ts.accounts") || "[]") as { email: string; company: string }[]).find(x => x.email === e); setCo(acc && e !== "owner@alnoorbuilders.pk" ? { ...seedCo, name: acc.company, docs: [] } : seedCo); setBids(acc && e !== "owner@alnoorbuilders.pk" ? [] : bids); setUser(e); }} />;
+  if (!user) return <Login2 onIn={(e) => { const acc = (JSON.parse(localStorage.getItem("ts.accounts") || "[]") as { email: string; company: string }[]).find(x => x.email === e); setCo(acc && e !== "owner@alnoorbuilders.pk" ? { ...seedCo, name: acc.company, docs: [] } : seedCo); setBids(acc && e !== "owner@alnoorbuilders.pk" ? [] : bids); setJobs(acc && e !== "owner@alnoorbuilders.pk" ? [] : jobs); setUser(e); }} />;
 
   const titles: Record<View, [string, string]> = {
-    dash: ["Today", "6 December 2026"], feed: ["Tender radar", `${tenders.length} open tenders from ${MockPpraSource.name}`],
+    dash: ["Dashboard", "6 December 2026"], feed: ["Tender radar", `${tenders.length} open tenders from ${MockPpraSource.name}`],
     pipe: ["Bid pipeline", "Drag cards between stages"], vault: ["Document vault", `${co.docs.length} documents`], agent: ["EPADS assistant", "Fills uploads in your own Chrome. Never submits."], profile: ["Company profile", "Edit your company details"],
   };
 
@@ -74,7 +74,7 @@ export default function App() {
           <div className="lights"><i /><i /><i /></div>
           <div className="brand"><div className="mark">T</div>TenderScout</div>
           <div className="grp">Workspace</div>
-          {([["dash", "Today", "1"], ["feed", "Tender radar", "2"], ["pipe", "Bid pipeline", "3"], ["vault", "Document vault", "4"], ["agent", "EPADS assistant", "5"], ["profile", "Company profile", "6"]] as [View, string, string][]).map(([v, l, k]) =>
+          {([["dash", "Dashboard", "1"], ["feed", "Tender radar", "2"], ["pipe", "Bid pipeline", "3"], ["vault", "Document vault", "4"], ["agent", "EPADS assistant", "5"], ["profile", "Company profile", "6"]] as [View, string, string][]).map(([v, l, k]) =>
             <button key={v} className={"nav" + (view === v ? " on" : "")} onClick={() => { setView(v); setSel(null); }}>
               {l}<kbd>{k}</kbd>
             </button>)}
